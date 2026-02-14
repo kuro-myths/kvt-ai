@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --kvt-bg: #0a0a0f;
+  --kvt-surface: #12121a;
+  --kvt-accent: #6c5ce7;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a3e #12121a;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #12121a;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #2a2a3e;
+  border-radius: 3px;
+}
+
+body {
+  background-color: var(--kvt-bg);
+  color: #e8e8f0;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+@layer components {
+  .kvt-glow {
+    box-shadow:
+      0 0 20px rgba(108, 92, 231, 0.15),
+      0 0 60px rgba(108, 92, 231, 0.05);
+  }
+
+  .kvt-glow-strong {
+    box-shadow:
+      0 0 30px rgba(108, 92, 231, 0.3),
+      0 0 80px rgba(108, 92, 231, 0.1);
+  }
+
+  .kvt-card {
+    @apply bg-kvt-card border border-kvt-border rounded-xl;
+  }
+
+  .kvt-btn {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-200;
+  }
+
+  .kvt-btn-primary {
+    @apply kvt-btn bg-kvt-accent hover:bg-kvt-accent-hover text-white;
+  }
+
+  .kvt-btn-ghost {
+    @apply kvt-btn bg-transparent hover:bg-kvt-card text-kvt-text border border-kvt-border;
+  }
+
+  .kvt-input {
+    @apply w-full px-4 py-3 bg-kvt-surface border border-kvt-border rounded-lg text-kvt-text placeholder-kvt-text-muted focus:outline-none focus:border-kvt-accent focus:ring-1 focus:ring-kvt-accent transition-all;
+  }
+
+  .kvt-badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .kvt-badge-green {
+    @apply kvt-badge bg-kvt-green/10 text-kvt-green border border-kvt-green/20;
+  }
+
+  .kvt-badge-yellow {
+    @apply kvt-badge bg-kvt-yellow/10 text-kvt-yellow border border-kvt-yellow/20;
+  }
+
+  .kvt-badge-blue {
+    @apply kvt-badge bg-kvt-blue/10 text-kvt-blue border border-kvt-blue/20;
+  }
+
+  .kvt-badge-red {
+    @apply kvt-badge bg-kvt-red/10 text-kvt-red border border-kvt-red/20;
+  }
+}

@@ -1,0 +1,76 @@
+# ===================================
+# KVT-AI Docker Compose
+# AI Studio + GitHub + Privacy Mode
+# ===================================
+
+version: "3.9"
+
+services:
+  # --- Backend (FastAPI) ---
+  backend:
+    build: ./backend
+    container_name: kvt-ai-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://kvtai:kvtai_password@postgres:5432/kvtai_db
+      - REDIS_URL=redis://redis:6379/0
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+    networks:
+      - kvt-network
+
+  # --- Frontend (Next.js) ---
+  frontend:
+    build: ./frontend
+    container_name: kvt-ai-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - kvt-network
+
+  # --- PostgreSQL ---
+  postgres:
+    image: postgres:16-alpine
+    container_name: kvt-ai-postgres
+    environment:
+      - POSTGRES_USER=kvtai
+      - POSTGRES_PASSWORD=kvtai_password
+      - POSTGRES_DB=kvtai_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    networks:
+      - kvt-network
+
+  # --- Redis ---
+  redis:
+    image: redis:7-alpine
+    container_name: kvt-ai-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - kvt-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  kvt-network:
+    driver: bridge
