@@ -17,10 +17,10 @@ class Settings(BaseSettings):
     BACKEND_HOST: str = "0.0.0.0"
     BACKEND_PORT: int = 8000
 
-    # Database
-    DATABASE_URL: str = "postgresql+asyncpg://kvtai:kvtai_password@localhost:5432/kvtai_db"
+    # Database (SQLite for dev, PostgreSQL for prod)
+    DATABASE_URL: str = "sqlite+aiosqlite:///./kvtai.db"
 
-    # Redis
+    # Redis (optional for dev)
     REDIS_URL: str = "redis://localhost:6379/0"
 
     # GitHub OAuth

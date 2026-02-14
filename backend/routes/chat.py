@@ -87,7 +87,19 @@ async def send_message(req: SendMessageRequest):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"AI Error: {str(e)}")
+        # Fallback to demo provider on error
+        try:
+            from providers.demo_provider import DemoProvider
+            demo = DemoProvider()
+            fallback_response = await demo.generate(chat_request)
+            return SendMessageResponse(
+                content=fallback_response.content + "\n\n---\n*⚠️ Primary provider unavailable. Response from KVT-AI Demo.*",
+                model=fallback_response.model,
+                provider="demo (fallback)",
+                tokens_used=fallback_response.tokens_used,
+            )
+        except Exception:
+            raise HTTPException(status_code=500, detail=f"AI Error: {str(e)}")
 
 
 @router.get("/models")

@@ -12,6 +12,7 @@ export default function TopBar() {
   } = useAppStore();
 
   const providers = [
+    { id: "demo", label: "KVT-AI Demo (Built-in)" },
     { id: "ollama", label: "Ollama (Local)" },
     { id: "github_copilot", label: "GitHub Copilot" },
     { id: "openai", label: "OpenAI" },

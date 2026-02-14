@@ -9,6 +9,7 @@ from providers.base_provider import AIProvider, ChatRequest, ChatResponse
 from providers.local_provider import LocalProvider
 from providers.github_provider import GitHubProvider
 from providers.external_provider import OpenAIProvider, AnthropicProvider, GeminiProvider
+from providers.demo_provider import DemoProvider
 from config import settings
 
 
@@ -21,6 +22,7 @@ class ProviderManager:
 
     def _register_providers(self):
         """Register semua available providers"""
+        self._providers["demo"] = DemoProvider()
         self._providers["ollama"] = LocalProvider()
         self._providers["github_copilot"] = GitHubProvider()
         self._providers["openai"] = OpenAIProvider()
@@ -39,11 +41,13 @@ class ProviderManager:
         mode = settings.DEFAULT_PRIVACY_MODE
 
         if mode == "local":
-            return self._providers["ollama"]
+            # Try Ollama first, fallback to demo
+            ollama = self._providers["ollama"]
+            return ollama if settings.OLLAMA_BASE_URL else self._providers["demo"]
         elif mode == "github":
             return self._providers["github_copilot"]
         elif mode == "external":
-            # Prioritas: Claude > OpenAI > Gemini
+            # Prioritas: Claude > OpenAI > Gemini > Demo
             if settings.ANTHROPIC_API_KEY:
                 return self._providers["anthropic"]
             elif settings.OPENAI_API_KEY:
@@ -51,9 +55,9 @@ class ProviderManager:
             elif settings.GEMINI_API_KEY:
                 return self._providers["gemini"]
             else:
-                return self._providers["ollama"]  # Fallback to local
+                return self._providers["demo"]  # Fallback to demo
         else:
-            return self._providers["ollama"]
+            return self._providers["demo"]
 
     async def list_available(self) -> list[dict]:
         """List semua providers dan availability-nya"""

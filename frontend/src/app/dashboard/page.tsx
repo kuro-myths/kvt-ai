@@ -64,7 +64,7 @@ const QUICK_ACTIONS = [
 const STATS = [
   { label: "Chats", value: "0", sub: "sessions" },
   { label: "Projects", value: "0", sub: "created" },
-  { label: "Provider", value: "Ollama", sub: "active" },
+  { label: "Provider", value: "Demo", sub: "active" },
   { label: "Privacy", value: "Local", sub: "mode" },
 ];
 
@@ -128,9 +128,20 @@ export default function DashboardPage() {
           // ai providers
         </h2>
         <div className="kvt-card p-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="flex items-center gap-3 p-3 rounded-lg bg-kvt-bg">
-              <span className="w-2 h-2 rounded-full bg-kvt-green"></span>
+              <span className="w-2 h-2 rounded-full bg-kvt-green animate-pulse"></span>
+              <div>
+                <div className="text-sm font-semibold text-kvt-text">
+                  KVT-AI Demo
+                </div>
+                <div className="text-xs text-kvt-text-muted">
+                  Built-in -- Always available
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 p-3 rounded-lg bg-kvt-bg">
+              <span className="w-2 h-2 rounded-full bg-kvt-text-muted"></span>
               <div>
                 <div className="text-sm font-semibold text-kvt-text">
                   Ollama (Local)

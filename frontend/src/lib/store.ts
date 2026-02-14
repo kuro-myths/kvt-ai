@@ -53,7 +53,7 @@ export const useAppStore = create<AppState>((set) => ({
   setPrivacyMode: (mode) => set({ privacyMode: mode }),
 
   // Provider
-  activeProvider: "ollama",
+  activeProvider: "demo",
   setActiveProvider: (provider) => set({ activeProvider: provider }),
 
   // Chat
